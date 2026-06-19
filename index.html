@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Adivinhe o Número</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    animation: aparecer .5s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo{
+    font-size:70px;
+    margin-bottom:10px;
+}
+
+h1{
+    color:#1e3c72;
+    margin-bottom:10px;
+}
+
+.descricao{
+    color:#666;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#f1f3f6;
+    font-size:18px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2a5298;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+#resultado{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.info{
+    margin-top:20px;
+    color:#777;
+    font-size:14px;
+}
+
+.novoJogo{
+    margin-top:15px;
+    background:#28a745;
+}
+
+footer{
+    margin-top:20px;
+    color:#999;
+    font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="logo">🎲</div>
+
+    <h1>Adivinhe o Número</h1>
+
+    <p class="descricao">
+        Estou pensando em um número entre 1 e 10.
+    </p>
+
+    <input
+        type="number"
+        id="palpite"
+        min="1"
+        max="10"
+        placeholder="Digite um número">
+
+    <button onclick="jogar()">
+        🎯 Tentar
+    </button>
+
+    <div id="resultado"></div>
+
+    <button class="novoJogo" onclick="novoJogo()">
+        🔄 Novo Jogo
+    </button>
+
+    <div class="info">
+        Tentativas: <span id="tentativas">0</span>
+    </div>
+
+    <footer>
+        Desenvolvido por você 😎
+    </footer>
+
+</div>
+
+<script>
+
+let numeroSecreto = gerarNumero();
+let tentativas = 0;
+
+function gerarNumero(){
+    return Math.floor(Math.random() * 10) + 1;
+}
+
+function jogar(){
+
+    let palpite = Number(document.getElementById("palpite").value);
+    let resultado = document.getElementById("resultado");
+
+    if(!palpite || palpite < 1 || palpite > 10){
+        resultado.innerHTML =
+        "⚠️ Digite um número válido entre 1 e 10.";
+        resultado.style.color = "#ff9800";
+        return;
+    }
+
+    tentativas++;
+    document.getElementById("tentativas").innerText = tentativas;
+
+    if(palpite === numeroSecreto){
+
+        resultado.innerHTML =
+        "🎉 Parabéns! Você acertou o número " + numeroSecreto + "!";
+
+        resultado.style.color = "#28a745";
+
+    }else if(palpite < numeroSecreto){
+
+        resultado.innerHTML =
+        "⬆️ Muito baixo! Tente um número maior.";
+
+        resultado.style.color = "#dc3545";
+
+    }else{
+
+        resultado.innerHTML =
+        "⬇️ Muito alto! Tente um número menor.";
+
+        resultado.style.color = "#dc3545";
+    }
+}
+
+function novoJogo(){
+
+    numeroSecreto = gerarNumero();
+    tentativas = 0;
+
+    document.getElementById("tentativas").innerText = "0";
+    document.getElementById("resultado").innerHTML = "";
+    document.getElementById("palpite").value = "";
+}
+
+</script>
+
+</body>
+</html>
